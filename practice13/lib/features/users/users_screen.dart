@@ -7,7 +7,7 @@ import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'user.dart';
 import 'users_model.dart';
-
+import 'widgets/offline_banner.dart';
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
 
@@ -75,14 +75,7 @@ class _UsersList extends StatelessWidget {
 
     return Column(
       children: [
-        if (fromCache)
-          MaterialBanner(
-            leading: const Icon(Icons.cloud_off),
-            content: const Text('Saved data · no connection'),
-            actions: [
-              TextButton(onPressed: onRetry, child: const Text('Retry')),
-            ],
-          ),
+        if (fromCache) OfflineBanner(onRetry: onRetry),
         Expanded(
           child: shown.isEmpty
               ? const Center(child: Text('No users in this city'))
