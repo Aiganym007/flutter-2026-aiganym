@@ -19,6 +19,14 @@ final class HttpStatusException extends ApiException {
   final int statusCode;
 }
 
+final class NotFoundException extends HttpStatusException {
+  NotFoundException() : super(404);
+}
+
+final class ServerException extends HttpStatusException {
+  ServerException(super.statusCode);
+}
+
 final class BadResponseException extends ApiException {
-  const BadResponseException() : super('Unexpected answer from the server');
+  const BadResponseException([super.message = 'Unexpected answer from the server']);
 }
