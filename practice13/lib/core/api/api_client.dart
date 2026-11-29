@@ -1,22 +1,21 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:http/http.dart' as http;
-
-import '../storage/secure_store.dart';
 import 'api_exception.dart';
 
 class ApiClient {
-  ApiClient(this._client, this._store);
+  ApiClient({http.Client? client, this._readToken})
+      : _client = client ?? http.Client();
+
   static const _base = 'https://jsonplaceholder.typicode.com';
   static const _timeout = Duration(seconds: 10);
   final http.Client _client;
-  final SecureStore _store;
+  final Future<String?> Function()? _readToken;
 
   Future<Map<String, String>> _headers() async => {
     'Accept': 'application/json',
-    if (await _store.readToken() case final t?) 'Authorization': 'Bearer $t',
+    if (await _readToken?.call() case final t?) 'Authorization': 'Bearer $t',
   };
   Uri _uri(String path) => Uri.parse('$_base$path');
   Future<Object?> getJson(String path) =>
