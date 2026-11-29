@@ -1,10 +1,9 @@
+// ignore: prefer_initializing_formals
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class SettingsModel extends ChangeNotifier {
-  SettingsModel(this._prefs, {required bool dark, String? city})
-    : _dark = dark,
-      _city = city;
+  SettingsModel(this._prefs, {required this._dark, this._city});
 
   final SharedPreferencesAsync _prefs;
   bool _dark;
