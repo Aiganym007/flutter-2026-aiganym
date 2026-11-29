@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import 'widgets/user_tile.dart';
 import '../../core/api/api_exception.dart';
 import '../profile/profile_screen.dart';
 import '../settings/settings_model.dart';
 import '../settings/settings_screen.dart';
 import 'user.dart';
-import 'user_detail_screen.dart';
 import 'users_model.dart';
 
 class UsersScreen extends StatelessWidget {
@@ -90,19 +89,7 @@ class _UsersList extends StatelessWidget {
               : ListView.separated(
                   itemCount: shown.length,
                   separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (context, i) {
-                    final u = shown[i];
-                    return ListTile(
-                      leading: CircleAvatar(child: Text(u.name[0])),
-                      title: Text(u.name),
-                      subtitle: Text('${u.email} · ${u.address.city}'),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => UserDetailScreen(user: u),
-                        ),
-                      ),
-                    );
-                  },
+                  itemBuilder: (context, i) => UserTile(user: shown[i]),
                 ),
         ),
       ],
