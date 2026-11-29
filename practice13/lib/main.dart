@@ -28,6 +28,9 @@ Future<void> main() async {
   final token = await store.readToken();
   final api = ApiClient(readToken: store.readToken);
 
+  final UserRepository repo = HttpUserRepository(api, UsersCache());
+  // final UserRepository repo = FakeUserRepository();
+
   runApp(
     MultiProvider(
       providers: [
@@ -41,7 +44,7 @@ Future<void> main() async {
         ),
         ChangeNotifierProvider(
           create: (_) {
-            final model = UsersModel(UserRepository(api, UsersCache()));
+            final model = UsersModel(repo);
             unawaited(model.load());
             return model;
           },
