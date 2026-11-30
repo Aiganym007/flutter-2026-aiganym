@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'widgets/user_tile.dart';
-import '../../core/api/api_exception.dart';
-import '../profile/profile_screen.dart';
+
 import '../settings/settings_model.dart';
-import '../settings/settings_screen.dart';
-import 'user.dart';
 import 'users_model.dart';
-import 'widgets/offline_banner.dart';
+import 'widgets/users_app_bar_actions.dart';
+import 'widgets/users_error_view.dart';
+import 'widgets/users_list.dart';
+
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
 
@@ -19,116 +18,21 @@ class UsersScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Users'),
-        actions: [
-          IconButton(
-            tooltip: 'Profile',
-            icon: const Icon(Icons.account_circle_outlined),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const ProfileScreen()),
-            ),
-          ),
-          IconButton(
-            tooltip: 'Settings',
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-            ),
-          ),
-        ],
+        actions: const [UsersAppBarActions()],
       ),
       body: switch (model.state) {
         UsersLoading() => const Center(child: CircularProgressIndicator()),
-        UsersFailed(:final error) => _ErrorView(
+        UsersFailed(:final error) => UsersErrorView(
           error: error,
           onRetry: model.load,
         ),
-        UsersLoaded(:final users) => _UsersList(
+        UsersLoaded(:final users) => UsersList(
           users: users,
           city: city,
           fromCache: model.fromCache,
           onRetry: model.load,
         ),
       },
-    );
-  }
-}
-
-class _UsersList extends StatelessWidget {
-  const _UsersList({
-    required this.users,
-    required this.city,
-    required this.fromCache,
-    required this.onRetry,
-  });
-
-  final List<User> users;
-  final String? city;
-  final bool fromCache;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final shown = [
-      for (final u in users)
-        if (city == null || u.address.city == city) u,
-    ];
-
-    return Column(
-      children: [
-        if (fromCache) OfflineBanner(onRetry: onRetry),
-        Expanded(
-          child: shown.isEmpty
-              ? const Center(child: Text('No users in this city'))
-              : ListView.separated(
-                  itemCount: shown.length,
-                  separatorBuilder: (_, _) => const Divider(height: 1),
-                  itemBuilder: (context, i) => UserTile(user: shown[i]),
-                ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ErrorView extends StatelessWidget {
-  const _ErrorView({required this.error, required this.onRetry});
-
-  final ApiException error;
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final (icon, title) = switch (error) {
-      NoConnectionException() => (Icons.wifi_off, 'Offline'),
-      RequestTimeoutException() => (Icons.hourglass_disabled, 'No answer'),
-      HttpStatusException(:final statusCode) => (
-        Icons.cloud_off,
-        'Server error $statusCode',
-      ),
-      BadResponseException() => (Icons.error_outline, 'Unexpected answer'),
-    };
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, size: 64),
-            const SizedBox(height: 16),
-            Text(title, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text(
-              error is NoConnectionException
-                  ? 'No saved data yet. Connect to the internet and try again.'
-                  : error.message,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 16),
-            FilledButton(onPressed: onRetry, child: const Text('Retry')),
-          ],
-        ),
-      ),
     );
   }
 }
