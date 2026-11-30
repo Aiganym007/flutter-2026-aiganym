@@ -19,3 +19,10 @@ I broke UsersModel.load on purpose: I replaced `on ApiException catch (e) { ... 
 Read top-down: the name says which rule broke, Expected is what the rule promises, Actual is what the model did (the error was swallowed, so the state stayed on loading forever), and the last line points to the expect. I restored the model with `git restore` and all eight tests went green again.
 
 A unit test never touches the network, the disk or the clock: the repository tests use MockClient, the model tests use FakeUserRepository.
+
+## Level 4
+I extracted UsersErrorView, UsersEmptyState, UsersList and UsersAppBarActions from users_screen.dart into features/users/widgets/. UsersScreen.build is now about 25 lines.
+
+A widget class can be const, has its own rebuild scope, shows up by name in DevTools and can be tested alone. A _buildHeader() method can do none of that: it rebuilds together with its parent and is invisible in the widget tree.
+
+The widget test pumps UsersScreen with a model whose repository fails: it expects the "Offline" title and the "Retry" button, taps Retry and expects a CircularProgressIndicator. I broke it on purpose by renaming the label to "Try again": the test failed with `Expected: exactly one matching candidate, Actual: Found 0 widgets with text "Retry"`. The screen changed and something noticed.
