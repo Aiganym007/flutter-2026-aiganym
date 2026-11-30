@@ -13,7 +13,6 @@ import 'package:where_things_go/features/users/user_repository.dart';
 import 'package:where_things_go/features/users/users_model.dart';
 import 'package:where_things_go/features/users/users_screen.dart';
 
-
 class _FailsOnceThenWaits implements UserRepository {
   int _calls = 0;
 

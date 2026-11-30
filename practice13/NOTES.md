@@ -49,3 +49,19 @@ Expected: throws <Instance of 'BadResponseException'>
 Why #0 was the right place to throw and the wrong place to fix: the cast is exactly where the contract with the server is checked, so it must fail loudly there; but the parser must not guess how to repair server data. The repository is the layer that knows it talks to a server, so it maps the TypeError to `BadResponseException('users: a field has the wrong type')` and logs the details with `log()`; the screen then shows the generic "Unexpected answer" error instead of an endless spinner.
 
 The repository test was red while the TypeError escaped (Expected BadResponseException, Actual the TypeError above) and green after the mapping. I also added a Geo.fromJson test that documents the throw. flutter test now runs 11 tests, all green.
+
+## Quality checklist
+
+```
+$ flutter analyze
+No issues found!
+
+$ dart format .
+Formatted NN files (0 changed)
+
+$ flutter test
++11: All tests passed!
+
+$ bash tool/check_layers.sh
+(nothing)
+```

@@ -28,5 +28,7 @@ final class ServerException extends HttpStatusException {
 }
 
 final class BadResponseException extends ApiException {
-  const BadResponseException([super.message = 'Unexpected answer from the server']);
+  const BadResponseException([
+    super.message = 'Unexpected answer from the server',
+  ]);
 }

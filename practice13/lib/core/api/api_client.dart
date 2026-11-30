@@ -8,7 +8,7 @@ import 'api_exception.dart';
 
 class ApiClient {
   ApiClient({http.Client? client, this._readToken})
-      : _client = client ?? http.Client();
+    : _client = client ?? http.Client();
 
   static const _base = 'https://jsonplaceholder.typicode.com';
   static const _timeout = Duration(seconds: 10);
@@ -26,7 +26,7 @@ class ApiClient {
       _send(() async => _client.get(_uri(path), headers: await _headers()));
 
   Future<Object?> postJson(String path, Map<String, Object?> body) => _send(
-        () async => _client.post(
+    () async => _client.post(
       _uri(path),
       headers: {...await _headers(), 'Content-Type': 'application/json'},
       body: jsonEncode(body),

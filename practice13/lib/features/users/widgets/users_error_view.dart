@@ -14,8 +14,8 @@ class UsersErrorView extends StatelessWidget {
       NoConnectionException() => (Icons.wifi_off, 'Offline'),
       RequestTimeoutException() => (Icons.hourglass_disabled, 'No answer'),
       HttpStatusException(:final statusCode) => (
-      Icons.cloud_off,
-      'Server error $statusCode',
+        Icons.cloud_off,
+        'Server error $statusCode',
       ),
       BadResponseException() => (Icons.error_outline, 'Unexpected answer'),
     };

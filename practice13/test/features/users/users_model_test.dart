@@ -26,7 +26,7 @@ void main() {
       expect(
         model.state,
         isA<UsersFailed>().having(
-              (s) => s.error,
+          (s) => s.error,
           'error',
           isA<NoConnectionException>(),
         ),

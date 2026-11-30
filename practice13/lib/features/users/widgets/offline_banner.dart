@@ -10,9 +10,7 @@ class OfflineBanner extends StatelessWidget {
     return MaterialBanner(
       leading: const Icon(Icons.cloud_off),
       content: const Text('Saved data · no connection'),
-      actions: [
-        TextButton(onPressed: onRetry, child: const Text('Retry')),
-      ],
+      actions: [TextButton(onPressed: onRetry, child: const Text('Retry'))],
     );
   }
 }

@@ -33,10 +33,10 @@ class UsersList extends StatelessWidget {
           child: shown.isEmpty
               ? const UsersEmptyState()
               : ListView.separated(
-            itemCount: shown.length,
-            separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (context, i) => UserTile(user: shown[i]),
-          ),
+                  itemCount: shown.length,
+                  separatorBuilder: (_, _) => const Divider(height: 1),
+                  itemBuilder: (context, i) => UserTile(user: shown[i]),
+                ),
         ),
       ],
     );
