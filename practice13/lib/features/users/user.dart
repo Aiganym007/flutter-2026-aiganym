@@ -1,12 +1,14 @@
 class Geo {
   const Geo({required this.lat, required this.lng});
-  final String lat;
-  final String lng;
+  final double lat;
+  final double lng;
 
-  factory Geo.fromJson(Map<String, dynamic> j) =>
-      Geo(lat: j['lat'] as String, lng: j['lng'] as String);
+  factory Geo.fromJson(Map<String, dynamic> j) => Geo(
+    lat: double.parse(j['lat'] as String),
+    lng: double.parse(j['lng'] as String),
+  );
 
-  Map<String, dynamic> toJson() => {'lat': lat, 'lng': lng};
+  Map<String, dynamic> toJson() => {'lat': '$lat', 'lng': '$lng'};
 }
 
 class Address {
